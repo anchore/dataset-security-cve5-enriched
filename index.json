@@ -1,7 +1,7 @@
 {
   "snapshots": [
     {
-      "commit": "f8ff48bb1bcc6990c91fb09299c65b2fd0f93adb",
+      "commit": "b2f17974ddba8aabf3d26118366569a9600877bc",
       "repo": "https://github.com/anchore/dataset-security-cve5-upstream-snapshot"
     }
   ]
