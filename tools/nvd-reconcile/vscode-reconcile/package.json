@@ -1,0 +1,39 @@
+{
+  "name": "nvd-reconcile",
+  "displayName": "NVD Reconcile",
+  "description": "Card view for acting on reconcile-*.toml reports (ENTERPRISE-9505).",
+  "version": "0.0.1",
+  "publisher": "anchore-local",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onCustomEditor:reconcile.report"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "reconcile.report",
+        "displayName": "NVD Reconcile",
+        "selector": [{ "filenamePattern": "reconcile-*.toml" }],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      { "command": "reconcile.openAsText", "title": "Reconcile: Open report as text" },
+      { "command": "reconcile.openAsCards", "title": "Reconcile: Open report as cards" }
+    ],
+    "configuration": {
+      "title": "NVD Reconcile",
+      "properties": {
+        "reconcile.python": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python 3.10+ used to run apply.py."
+        },
+        "reconcile.enrichedRepo": {
+          "type": "string",
+          "default": "~/workspace/dataset-security-cve5-enriched",
+          "description": "dataset-security-cve5-enriched checkout whose JSON records apply.py edits (passed as ENRICHED)."
+        }
+      }
+    }
+  }
+}
