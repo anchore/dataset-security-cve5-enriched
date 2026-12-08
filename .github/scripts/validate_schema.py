@@ -67,8 +67,17 @@ def validate_json_file(path: str, validators: dict) -> list[Any] | None:
         return [f"not valid JSON: {e}"]
     # rejected fragments intentionally keep "affected": [], even though the upstream schema forbids it.  This
     # is because we MAY choose to unreject something on our side and want all of the components to compare to
-    if FRAGMENTS and "rejectedReasons" in record.get("containers", {}).get("cna", {}):
-        return None
+    if FRAGMENTS:
+        if "rejectedReasons" in record.get("containers", {}).get("cna", {}):
+            return None
+
+        if "cveMetadata" in record:
+            if record["cveMetadata"].get("state") == "RESERVED":
+                if "cveId" in record["cveMetadata"]:
+                    return None
+                else:
+                    return ["cveId is a required cveMetadata property for RESERVED records"]
+
     version = record.get("dataVersion")
     if version not in SCHEMA_URLS:
         return [f"no schema known for dataVersion {version}"]
